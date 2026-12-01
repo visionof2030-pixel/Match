@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101426">
+<title>Pollinations Studio — استوديو الصور (تشخيص الأخطاء)</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d31;--line:#2c3955;--txt:#f2f5ff;--muted:#a7b2c9;--a:#9b8cff;--b:#48d8b7;--warn:#f4c66d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#28224f 0,transparent 35%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}.wrap{max-width:1060px;margin:auto;padding:25px 16px 55px}.head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#11162a;font-size:25px;font-weight:900}.sub{font-size:11px;color:var(--b);letter-spacing:1px}.head h1{font-size:22px;margin:2px 0}.statuspill{border:1px solid var(--line);padding:8px 12px;border-radius:30px;font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr);gap:17px}.panel{background:#151d31ed;border:1px solid var(--line);border-radius:19px;padding:19px;min-width:0}.panel h2{font-size:17px;margin:0 0 16px}.field{margin:0 0 14px}label{display:block;color:#d5def0;font-size:13px;margin:0 0 7px}input,textarea,select{width:100%;border:1px solid #354360;background:#0d1528;color:var(--txt);border-radius:11px;padding:12px;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--a)}textarea{min-height:125px;resize:vertical;line-height:1.7}.muted,.help{font-size:11px;color:var(--muted);line-height:1.7}.row{display:grid;grid-template-columns:1fr 1fr;gap:11px}.redirectrow{grid-template-columns:minmax(0,1fr) auto;align-items:stretch}.redirectrow input{min-width:0;font-size:12px}.redirectrow .btn{white-space:nowrap}.btn{border:0;border-radius:12px;padding:12px 15px;font:inherit;font-weight:700;cursor:pointer}.btn:disabled{opacity:.5;cursor:wait}.primary{background:linear-gradient(100deg,var(--a),var(--b));color:#0b1122;width:100%}.soft{background:#222e48;border:1px solid #3a4966;color:var(--txt)}.connect{display:flex;gap:9px;flex-wrap:wrap}.connect .btn{flex:1}.good{color:#65e3bd}.bad{color:#ff9b9b}.notice{background:#2b2518;border:1px solid #65522b;color:#f2d99d;border-radius:12px;padding:11px 13px;font-size:11px;line-height:1.8;margin-top:13px}.preview{min-height:380px;background:#0c1425;border:1px dashed #405070;border-radius:14px;display:grid;place-items:center;overflow:hidden}.preview img{display:none;width:100%;height:auto;max-height:680px;object-fit:contain}.empty{text-align:center;color:var(--muted);padding:28px}.empty strong{display:block;font-size:40px;margin-bottom:9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1}.msg{min-height:25px;color:var(--muted);font-size:12px;margin-top:10px;line-height:1.6}.hidden{display:none!important}.smalltitle{font-size:12px;color:var(--muted);margin:14px 0 8px}.translatebox{border:1px solid #394968;background:#101a2e;border-radius:13px;padding:12px;margin:10px 0 14px}.translatebox .btn{margin-top:9px;width:100%}.translated{margin-top:10px;min-height:88px;background:#0a1222;border:1px solid #34425e;border-radius:10px;padding:10px;font-size:12px;line-height:1.7;white-space:pre-wrap;direction:ltr;text-align:left;display:none}.account{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:12px 0;font-size:12px}.tag{font-size:11px;color:var(--b)}@media(max-width:760px){.layout{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column}.preview{min-height:270px}.wrap{padding:18px 12px 40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+ <div class="brand"><div class="logo">✦</div><div><div class="sub">POLLINATIONS AI · PERSONAL</div><h1>استوديو توليد الصور</h1></div></div>
+ <div class="statuspill" id="topState">غير متصل بالحساب</div>
+</header>
+
+<div class="layout">
+<section class="panel">
+ <h2>① ربط حساب Pollinations</h2>
+ <div class="field">
+  <label for="appKey">App Key العام (يبدأ بـ pk_)</label>
+  <input id="appKey" type="password" autocomplete="off" placeholder="pk_...">
+  <div class="help">هذا معرّف تطبيق عام وليس المفتاح السري sk_. احصل عليه من صفحة App في حساب Pollinations.</div>
+ </div>
+ <div class="field">
+  <label for="redirect">عنوان العودة (Redirect URI)</label>
+  <div class="row redirectrow">
+   <input id="redirect" type="text" readonly dir="ltr" inputmode="none" aria-label="عنوان العودة">
+   <button class="btn soft" type="button" id="copyRedirect">نسخ العنوان</button>
+  </div>
+  <div class="help">هذا العنوان يُنشأ تلقائيًا من رابط صفحتك. لا تكتب فيه يدويًا؛ اضغط «نسخ العنوان» ثم الصقه في إعدادات App Key داخل Pollinations.</div>
+  <div class="msg" id="redirectMsg" role="status"></div>
+ </div>
+ <div class="connect">
+  <button class="btn primary" id="login">ربط حسابي بأمان</button>
+  <button class="btn soft" id="logout" disabled>قطع الاتصال</button>
+ </div>
+ <div class="account"><span id="accountText">لم يتم ربط الحساب بعد</span><span class="tag" id="tokenState">● غير متصل</span></div>
+ <div class="notice">عند الربط ستنتقل إلى Pollinations للموافقة. اختر بنفسك الميزانية والصلاحيات المناسبة في شاشة الموافقة. يطلب هذا الاستوديو صلاحية الصور فقط، ويقترح حدًا قدره 5 Pollen وصلاحية 7 أيام. لا توجد ضمانة بأن Quests تغطي كل طلب؛ تحقق من خيارات الرصيد في شاشة Pollinations قبل الموافقة.</div>
+
+ <div class="smalltitle">② إعداد الصورة</div>
+ <div class="field"><label for="prompt">وصف الصورة بالعربية</label><textarea id="prompt" placeholder="اكتب وصف الصورة بالعربية... مثال: قطة رمادية تجلس بجانب نافذة في ضوء الصباح"></textarea></div>
+ <div class="translatebox">
+  <label for="geminiKey">مفتاح Gemini API (للترجمة فقط)</label>
+  <input id="geminiKey" type="password" autocomplete="off" placeholder="ألصق مفتاح Gemini API هنا">
+  <div class="help">يُستخدم لتحويل الوصف العربي إلى إنجليزي. لا يُحفظ المفتاح في الموقع أو التخزين المحلي.</div>
+  <div class="help">عند الضغط على زر الإنشاء، سيترجم Gemini الوصف تلقائيًا ثم يرسل النسخة الإنجليزية إلى Pollinations في نفس العملية.</div>
+  <div class="translated" id="translated"></div>
+ </div>
+ <div class="row">
+  <div class="field"><label for="model">نموذج الصور</label><select id="model"><option value="">جارٍ تحميل النماذج…</option></select></div>
+  <div class="field"><label for="size">الأبعاد</label><select id="size"><option value="1024x1024">مربع 1:1</option><option value="1024x768">أفقي 4:3</option><option value="768x1024">عمودي 3:4</option><option value="1280x720">عريض 16:9</option><option value="720x1280">طولي 9:16</option></select></div>
+ </div>
+ <div class="row">
+  <div class="field"><label for="count">عدد الصور</label><select id="count"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+  <div class="field"><label for="seed">Seed اختياري</label><input id="seed" type="number" placeholder="عشوائي"></div>
+ </div>
+ <button class="btn primary" id="generate" disabled>✦ ترجم وأنشئ الصورة</button>
+ <div class="msg" id="message" role="status"></div>
+</section>
+
+<section class="panel">
+ <h2>③ معرض النتائج</h2>
+ <div class="preview" id="preview"><div class="empty" id="empty"><strong>▧</strong>ستظهر الصور هنا بعد التوليد<br><span class="help">اربط حسابك أولًا، ثم اكتب وصف الصورة</span></div></div>
+ <div class="actions">
+  <button class="btn soft" id="prev" disabled>السابق</button>
+  <button class="btn soft" id="next" disabled>التالي</button>
+  <button class="btn soft" id="download" disabled>تنزيل الصورة</button>
+  <button class="btn soft" id="clear">مسح</button>
+ </div>
+ <div class="msg" id="counter"></div>
+ <div class="notice">مهم: هذا ملف ثابت على GitHub Pages. لا تضع فيه مفتاح sk_ يدويًا. تدفق PKCE يحفظ رمز التفويض المؤقت في sessionStorage لهذا التبويب فقط؛ لا يُحفظ في localStorage ولا يُضاف إلى رابط الصورة. أعد الربط عند انتهاء الصلاحية.</div>
+</section>
+</div>
+</div>
+<script>
+(() => {
+ 'use strict';
+ const $ = id => document.getElementById(id);
+ const AUTH='https://enter.pollinations.ai/authorize';
+ const TOKEN='https://enter.pollinations.ai/api/oauth/token';
+ const API='https://gen.pollinations.ai';
+ const REDIRECT=location.origin+location.pathname;
+ const redirectField=$('redirect');
+ redirectField.value=REDIRECT;
+ redirectField.setAttribute('value',REDIRECT);
+ $('copyRedirect').addEventListener('click',async()=>{
+  try{
+   if(navigator.clipboard && window.isSecureContext){
+    await navigator.clipboard.writeText(REDIRECT);
+   }else{
+    redirectField.focus();redirectField.select();
+    const copied=document.execCommand('copy');
+    if(!copied)throw new Error('تعذر النسخ التلقائي');
+   }
+   $('redirectMsg').textContent='تم نسخ عنوان العودة. الصقه في إعدادات التطبيق داخل Pollinations.';
+   $('redirectMsg').className='msg good';
+  }catch(e){
+   redirectField.focus();redirectField.select();
+   $('redirectMsg').textContent='حدد العنوان وانسخه يدويًا: '+REDIRECT;
+   $('redirectMsg').className='msg bad';
+  }
+ });
+ // Keep the visible field synchronized if the page is restored from browser cache.
+ window.addEventListener('pageshow',()=>{redirectField.value=REDIRECT;});
+ let accessToken=sessionStorage.getItem('polli_access_token')||'';
+ let images=[],active=0;
+
+ function setMsg(t,kind=''){ $('message').textContent=t; $('message').className='msg '+kind; }
+ function setConnected(ok){
+  $('topState').textContent=ok?'متصل بحساب Pollinations':'غير متصل بالحساب';
+  $('tokenState').textContent=ok?'● متصل':'● غير متصل';
+  $('tokenState').className=ok?'tag good':'tag';
+  $('accountText').textContent=ok?'تم حفظ التفويض في هذا التبويب':'لم يتم ربط الحساب بعد';
+  $('login').disabled=ok;$('logout').disabled=!ok;$('generate').disabled=!ok;
+ }
+ function b64url(bytes){
+  let s='';bytes.forEach(b=>s+=String.fromCharCode(b));
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ }
+ function randomString(n=64){
+  const bytes=new Uint8Array(n);crypto.getRandomValues(bytes);return b64url(bytes);
+ }
+ async function sha256(text){
+  const data=new TextEncoder().encode(text);
+  return new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+ }
+ function cleanCallback(){
+  history.replaceState({},document.title,REDIRECT);
+ }
+ async function handleCallback(){
+  const url=new URL(location.href),code=url.searchParams.get('code'),state=url.searchParams.get('state');
+  const err=url.searchParams.get('error');
+  if(err){cleanCallback();setMsg('لم تكتمل الموافقة: '+err,'bad');return}
+  if(!code)return;
+  const savedState=sessionStorage.getItem('polli_oauth_state');
+  const verifier=sessionStorage.getItem('polli_pkce_verifier');
+  const clientId=sessionStorage.getItem('polli_client_id');
+  cleanCallback();
+  if(!state||!savedState||state!==savedState||!verifier||!clientId){
+   setMsg('تعذر التحقق من جلسة OAuth. ابدأ الربط من جديد.','bad');return;
+  }
+  setMsg('تمت الموافقة. جارٍ إكمال الربط…');
+  try{
+   const body=new URLSearchParams({
+    grant_type:'authorization_code',code,client_id:clientId,
+    redirect_uri:REDIRECT,code_verifier:verifier
+   });
+   const response=await fetch(TOKEN,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error_description||data.error||('HTTP '+response.status));
+   if(!data.access_token)throw new Error('لم يصل رمز الوصول من Pollinations.');
+   accessToken=data.access_token;
+   sessionStorage.setItem('polli_access_token',accessToken);
+   sessionStorage.removeItem('polli_pkce_verifier');
+   sessionStorage.removeItem('polli_oauth_state');
+   sessionStorage.removeItem('polli_client_id');
+   setConnected(true);setMsg('تم ربط الحساب بنجاح. جارٍ فحص النماذج المسموح بها…','good');loadModels();
+  }catch(e){setMsg('فشل إكمال الربط: '+e.message,'bad')}
+ }
+ $('login').addEventListener('click',async()=>{
+  const clientId=$('appKey').value.trim();
+  if(!clientId.startsWith('pk_')){setMsg('أدخل App Key صحيحًا يبدأ بـ pk_.','bad');return}
+  if(!crypto.subtle){setMsg('يلزم فتح الموقع عبر HTTPS مثل GitHub Pages لتشغيل PKCE.','bad');return}
+  try{
+   $('login').disabled=true;setMsg('جارٍ تجهيز اتصال آمن…');
+   const verifier=randomString(64),state=randomString(32),challenge=b64url(await sha256(verifier));
+   sessionStorage.setItem('polli_pkce_verifier',verifier);
+   sessionStorage.setItem('polli_oauth_state',state);
+   sessionStorage.setItem('polli_client_id',clientId);
+   const p=new URLSearchParams({
+    response_type:'code',client_id:clientId,redirect_uri:REDIRECT,
+    scope:'usage',models:'image',budget:'5',expiry:'7',
+    state,code_challenge:challenge,code_challenge_method:'S256'
+   });
+   location.assign(AUTH+'?'+p.toString());
+  }catch(e){$('login').disabled=false;setMsg('تعذر بدء الربط: '+e.message,'bad')}
+ });
+ $('logout').addEventListener('click',()=>{
+  accessToken='';sessionStorage.removeItem('polli_access_token');setConnected(false);setMsg('تم مسح رمز الاتصال من هذا التبويب. لإلغاء المفتاح نهائيًا استخدم لوحة Pollinations.');
+ });
+ async function loadModels(){
+  const select=$('model');
+  select.innerHTML='<option value="">جارٍ فحص النماذج المسموح بها لحسابك…</option>';
+  if(!accessToken){
+   select.innerHTML='<option value="">اربط الحساب أولًا لتحميل النماذج المؤهلة</option>';
+   return;
+  }
+  try{
+   // Authenticated discovery: Pollinations filters paid_only models according
+   // to this key's permissions and eligible balance.
+   const r=await fetch(API+'/image/models',{headers:{Authorization:'Bearer '+accessToken}});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   const data=await r.json();
+   const arr=Array.isArray(data)?data:(data.models||data.data||[]);
+   const imageModels=arr.filter(x=>{
+    if(typeof x==='string')return true;
+    const modalities=x.output_modalities||x.modalities||[];
+    const isImage=!modalities.length || modalities.includes('image') || x.type==='image';
+    return isImage && x.paid_only!==true;
+   });
+   select.innerHTML='';
+   const entries=imageModels.map(x=>typeof x==='string'?{id:x,name:x}:{id:x.id||x.model||x.name,name:x.name||x.id||x.model,cost:x.cost});
+   const unique=entries.filter((x,i,a)=>x.id&&a.findIndex(y=>y.id===x.id)===i);
+   if(!unique.length){
+    select.innerHTML='<option value="">لا توجد نماذج صور مؤهلة ظاهرة لهذا المفتاح</option>';
+    setMsg('لم ترجع Pollinations أي نماذج صور مؤهلة لهذا المفتاح. تحقق من صلاحيات المفتاح ورصيد Quests في حسابك.','bad');
+    return;
+   }
+   unique.forEach(item=>{
+    const o=document.createElement('option');o.value=item.id;
+    o.textContent=item.name+(item.cost!=null?' — '+item.cost+' Pollen':'');
+    select.appendChild(o);
+   });
+   const preferred=unique.find(x=>x.id==='black-forest-labs/flux.1-schnell')||unique.find(x=>x.id==='tongyi-mai/z-image-turbo')||unique[0];
+   select.value=preferred.id;
+   setMsg('تم تحميل '+unique.length+' نموذج/نماذج صور مؤهلة حسب المفتاح. هذا الفحص لا يضمن قبول كل طلب أو كلفته النهائية.','good');
+  }catch(e){
+   select.innerHTML='<option value="">تعذر تحميل النماذج المؤهلة</option>';
+   setMsg('تعذر فحص النماذج بحسابك: '+e.message+'. أعد ربط الحساب إذا لزم.','bad');
+  }
+ }
+ function clearImages(){
+  images.forEach(x=>URL.revokeObjectURL(x.url));images=[];active=0;
+  $('preview').querySelectorAll('img').forEach(x=>x.remove());$('empty').classList.remove('hidden');
+  updateGallery();
+ }
+ function updateGallery(){
+  $('preview').querySelectorAll('img').forEach((img,i)=>img.style.display=i===active?'block':'none');
+  const has=images.length>0;
+  $('prev').disabled=!has||active===0;$('next').disabled=!has||active===images.length-1;
+  $('download').disabled=!has;
+  $('counter').textContent=has?`الصورة ${active+1} من ${images.length}`:'';
+ }
+ $('prev').onclick=()=>{if(active>0){active--;updateGallery()}};
+ $('next').onclick=()=>{if(active<images.length-1){active++;updateGallery()}};
+ $('clear').onclick=()=>{clearImages();setMsg('تم مسح المعرض.')};
+ $('download').onclick=()=>{
+  if(!images[active])return;
+  const a=document.createElement('a');a.href=images[active].url;a.download=`pollinations-${Date.now()}-${active+1}.png`;document.body.appendChild(a);a.click();a.remove();
+ };
+ let translatedPrompt='';
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ async function fetchWithRetry(url,options,label){
+  let lastError;
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    const response=await fetch(url,options);
+    if(response.ok)return response;
+    const retryable=[429,500,502,503,504].includes(response.status);
+    let detail='';
+    try{detail=await response.clone().text()}catch(_){}
+    if(!retryable)return response;
+    if(attempt===2){
+     let parsed=null;try{parsed=JSON.parse(detail)}catch(_){}
+     const message=parsed?.error?.message||parsed?.message||detail.slice(0,260)||('HTTP '+response.status);
+     throw new Error(label+' — HTTP '+response.status+': '+message);
+    }
+    setMsg(label+': النموذج مشغول. إعادة المحاولة '+(attempt+1)+' من 2…');
+    await wait(1800*(attempt+1));
+   }catch(e){
+    lastError=e;
+    if(String(e.message).includes('HTTP ')||attempt===2)throw e;
+    setMsg(label+': تعذر الاتصال مؤقتًا. إعادة المحاولة '+(attempt+1)+' من 2…');
+    await wait(1800*(attempt+1));
+   }
+  }
+  throw lastError||new Error(label+': تعذر إكمال الطلب.');
+ }
+ async function translateArabicPrompt(arabic){
+  const key=$('geminiKey').value.trim();
+  if(!key)throw new Error('أدخل مفتاح Gemini API حتى نترجم الوصف العربي.');
+  const promptText='Translate the following Arabic image-generation prompt into a detailed, natural, high-quality English prompt for an AI image generator. Preserve every requested object, action, color, composition, style, lighting, camera angle, and background. Do not add new objects or change the meaning. If the prompt asks for visible Arabic writing inside the image, preserve the exact Arabic words in quotation marks and instruct the image model to render them as written. Return only the final English prompt, with no explanation or quotation marks.\n\nArabic prompt:\n'+arabic;
+  const candidates=['gemini-3.5-flash-lite','gemini-3.8-flash'];
+  let lastError='';
+  for(const model of candidates){
+   try{
+    setMsg('جارٍ ترجمة الوصف باستخدام '+model+'…');
+    const response=await fetchWithRetry('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
+     method:'POST',
+     headers:{'Content-Type':'application/json','x-goog-api-key':key},
+     body:JSON.stringify({contents:[{parts:[{text:promptText}]}],generationConfig:{maxOutputTokens:512}})
+    },'Gemini');
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error?.message||('Gemini HTTP '+response.status));
+    const result=data.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('').trim();
+    if(!result)throw new Error('لم يرجع Gemini وصفًا مترجمًا.');
+    translatedPrompt=result;
+    $('translated').textContent='النموذج المستخدم: '+model+'\nEnglish prompt: '+result;
+    $('translated').style.display='block';
+    return result;
+   }catch(e){
+    lastError=e.message||String(e);
+    const retryable=/high demand|overload|temporar|503|429|not found|not supported|404|model/i.test(lastError);
+    if(!retryable)throw e;
+   }
+  }
+  throw new Error('تعذرت الترجمة عبر نموذجي Gemini الاحتياطيين. آخر خطأ: '+lastError);
+ }
+ $('prompt').addEventListener('input',()=>{translatedPrompt='';$('translated').style.display='none'});
+ $('generate').addEventListener('click',async()=>{
+  if(!accessToken){setMsg('اربط حساب Pollinations أولًا.','bad');return}
+  const arabicPrompt=$('prompt').value.trim();
+  if(!arabicPrompt){setMsg('اكتب وصف الصورة بالعربية أولًا.','bad');return}
+  const geminiKey=$('geminiKey').value.trim();
+  if(!geminiKey){setMsg('أدخل مفتاح Gemini API حتى يترجم الوصف تلقائيًا.','bad');return}
+  const [width,height]=$('size').value.split('x').map(Number),model=$('model').value;
+  if(!model){setMsg('اختر نموذج الصور أولًا.','bad');return}
+  const count=Number($('count').value),seed=$('seed').value.trim();
+  $('generate').disabled=true;
+  $('generate').textContent='جارٍ ترجمة الوصف…';
+  clearImages();let errors=[];
+  try{
+   setMsg('المرحلة 1/2: ترجمة الوصف عبر Gemini…');
+   const prompt=await translateArabicPrompt(arabicPrompt);
+   $('generate').textContent='جارٍ إنشاء الصور…';
+   for(let i=0;i<count;i++){
+    setMsg(`المرحلة 2/2: Pollinations ينشئ الصورة ${i+1} من ${count}…`);
+    const params=new URLSearchParams({model,width:String(width),height:String(height),nologo:'true'});
+    if(seed!=='')params.set('seed',String(Number(seed)+i));
+    const endpoint=API+'/image/'+encodeURIComponent(prompt)+'?'+params.toString();
+    try{
+     const r=await fetchWithRetry(endpoint,{headers:{Authorization:'Bearer '+accessToken}},'Pollinations');
+     if(!r.ok){
+      let payload=null,raw='';
+      try{raw=await r.text();payload=JSON.parse(raw)}catch(_){}
+      const apiError=payload?.error||payload;
+      const code=apiError?.code||'';
+      const detail=apiError?.message||apiError?.error_description||raw.slice(0,320)||('HTTP '+r.status);
+      if(r.status===401)throw new Error('401 — انتهت صلاحية التفويض أو المفتاح غير صالح. أعد ربط الحساب. '+detail);
+      if(r.status===402){const fix=apiError?.fixUrl||'';throw new Error('402 '+(code?'['+code+'] ':'')+detail+(fix?' | صفحة الحل: '+fix:''))}
+      if(r.status===403)throw new Error('403 — المفتاح لا يملك صلاحية هذا النموذج أو العملية. '+detail);
+      throw new Error('HTTP '+r.status+(code?' ['+code+'] ':' — ')+detail);
+     }
+     const blob=await r.blob();
+     if(!blob.type.startsWith('image/'))throw new Error('لم تُرجع الخدمة ملف صورة.');
+     const obj=URL.createObjectURL(blob);images.push({url:obj,blob});
+     const img=document.createElement('img');img.src=obj;img.alt='صورة مولدة بواسطة Pollinations';$('preview').appendChild(img);
+     if(images.length===1){$('empty').classList.add('hidden');active=0}updateGallery();
+    }catch(e){errors.push(`الصورة ${i+1}: ${e.message}`);if(e.message.includes('انتهت صلاحية')){accessToken='';sessionStorage.removeItem('polli_access_token');setConnected(false);break}}
+   }
+   if(images.length)setMsg(errors.length?'اكتمل التوليد مع بعض الأخطاء: '+errors.join(' | '):'تمت الترجمة وإنشاء الصور بنجاح.','good');
+   else setMsg(errors.join(' | ')||'تمت الترجمة لكن لم يتم إنشاء صورة. تحقق من النموذج والرصيد.','bad');
+  }catch(e){
+   setMsg('تعذرت العملية: '+e.message,'bad');
+  }finally{
+   $('generate').disabled=!accessToken;
+   $('generate').textContent='✦ ترجم وأنشئ الصورة';
+  }
+ });
+ handleCallback();
+ setConnected(!!accessToken);
+ loadModels();
+})();
+</script>
+</body>
+</html>
